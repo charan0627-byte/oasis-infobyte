@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUMINARY — Design Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─── CSS Variables ─────────────────────────────────────────── */
+    :root {
+      --ink:      #0e0d0b;
+      --cream:    #f5f0e8;
+      --warm:     #e8dfc8;
+      --rust:     #c84b2f;
+      --gold:     #c9973a;
+      --muted:    #7a7060;
+      --light:    #faf8f4;
+
+      --serif:  'Playfair Display', Georgia, serif;
+      --sans:   'DM Sans', sans-serif;
+      --mono:   'DM Mono', monospace;
+
+      --gap:    clamp(1.5rem, 4vw, 3rem);
+      --edge:   clamp(1.25rem, 5vw, 5rem);
+    }
+
+    /* ─── Reset & Base ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--light);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: clamp(15px, 1.1vw, 17px);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── Noise Grain Overlay ───────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ─── Horizontal rule style ─────────────────────────────────── */
+    .rule {
+      border: none;
+      border-top: 1px solid var(--warm);
+      margin: 0;
+    }
+    .rule--dark { border-color: rgba(14,13,11,0.15); }
+
+    /* ─── NAV ───────────────────────────────────────────────────── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem var(--edge);
+      position: sticky;
+      top: 0;
+      background: rgba(245,240,232,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--warm);
+      z-index: 100;
+    }
+    .nav__logo {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .nav__logo span { color: var(--rust); }
+    .nav__links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav__links a {
+      position: relative;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -3px;
+      width: 0; height: 1px;
+      background: var(--rust);
+      transition: width 0.25s ease;
+    }
+    .nav__links a:hover { color: var(--ink); }
+    .nav__links a:hover::after { width: 100%; }
+    .nav__cta {
+      background: var(--ink);
+      color: var(--cream) !important;
+      padding: 0.55rem 1.25rem;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 0.75rem !important;
+      letter-spacing: 0.06em !important;
+      transition: background 0.2s !important;
+    }
+    .nav__cta:hover { background: var(--rust) !important; }
+    .nav__cta::after { display: none !important; }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    .hero {
+      padding: clamp(4rem, 8vw, 8rem) var(--edge) clamp(3rem, 6vw, 6rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+      align-items: end;
+      position: relative;
+    }
+    .hero__eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .hero__eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 28px; height: 1px;
+      background: var(--rust);
+    }
+    .hero__title {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .hero__title em {
+      font-style: italic;
+      color: var(--rust);
+    }
+    .hero__subtitle {
+      margin-top: 1.8rem;
+      max-width: 46ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .hero__actions {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .btn--primary {
+      background: var(--ink);
+      color: var(--cream);
+      border: 1.5px solid var(--ink);
+    }
+    .btn--primary:hover {
+      background: var(--rust);
+      border-color: var(--rust);
+      transform: translateY(-2px);
+    }
+    .btn--ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+    }
+    .btn--ghost:hover {
+      background: var(--ink);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+    .hero__visual {
+      position: relative;
+      align-self: stretch;
+      min-height: 340px;
+    }
+    .hero__card {
+      position: absolute;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 16px 60px rgba(14,13,11,0.12);
+    }
+    .hero__card--main {
+      inset: 0;
+      background: linear-gradient(135deg, #1a1714 0%, #2e2620 40%, #4a3728 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+    }
+    .hero__card--main .card-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .hero__card--main .card-title {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+    /* Decorative geometric shapes inside card */
+    .hero__card--main::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,151,58,0.2) 0%, transparent 70%);
+    }
+    .hero__card--main::after {
+      content: '';
+      position: absolute;
+      top: 30px; left: 30px;
+      width: 80px; height: 80px;
+      border: 1px solid rgba(245,240,232,0.12);
+      border-radius: 50%;
+    }
+    .hero__card--float {
+      width: 180px;
+      background: var(--cream);
+      border: 1px solid var(--warm);
+      padding: 1.1rem;
+      bottom: -20px;
+      left: -24px;
+      box-shadow: 0 8px 30px rgba(14,13,11,0.1);
+      animation: float 4s ease-in-out infinite;
+    }
+    .float-stat {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--rust);
+    }
+    .float-stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      letter-spacing: 0.04em;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+    /* Decorative grid lines */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%;
+      height: 100%;
+      background-image:
+        linear-gradient(var(--warm) 1px, transparent 1px),
+        linear-gradient(90deg, var(--warm) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ─── STATS BAND ────────────────────────────────────────────── */
+    .stats-band {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 2.8rem var(--edge);
+      display: flex;
+      justify-content: space-around;
+      gap: var(--gap);
+      flex-wrap: wrap;
+    }
+    .stat {
+      text-align: center;
+      position: relative;
+    }
+    .stat + .stat::before {
+      content: '';
+      position: absolute;
+      left: -clamp(0.75rem, 2vw, 1.5rem);
+      top: 50%; transform: translateY(-50%);
+      height: 40px; width: 1px;
+      background: rgba(245,240,232,0.15);
+    }
+    .stat__num {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat__label {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.5);
+      margin-top: 0.35rem;
+      font-family: var(--mono);
+    }
+
+    /* ─── SERVICES ──────────────────────────────────────────────── */
+    .services {
+      padding: clamp(5rem, 9vw, 9rem) var(--edge);
+    }
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 2rem;
+      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    }
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 20px; height: 1px;
+      background: var(--rust);
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .section-title em { font-style: italic; color: var(--rust); }
+    .section-link {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+      white-space: nowrap;
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid var(--warm);
+    }
+    .section-link:hover { color: var(--rust); border-color: var(--rust); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--warm);
+      border: 1px solid var(--warm);
+    }
+    .service-card {
+      background: var(--light);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.28s;
+    }
+    .service-card:hover { background: var(--cream); }
+    .service-card::before {
+      content: attr(data-num);
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: var(--serif);
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(14,13,11,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .service-icon {
+      width: 44px; height: 44px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      transition: all 0.25s;
+    }
+    .service-card:hover .service-icon {
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .service-name {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .service-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .service-tag {
+      display: inline-block;
+      margin-top: 1.4rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rust);
+      border: 1px solid rgba(200,75,47,0.25);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    /* ─── WORK / PORTFOLIO ──────────────────────────────────────── */
+    .work {
+      padding: clamp(4rem, 8vw, 8rem) var(--edge);
+      background: var(--cream);
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 1rem;
+      margin-top: clamp(2rem, 4vw, 3.5rem);
+    }
+    .work-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .work-item:nth-child(1) { grid-column: span 7; grid-row: span 2; min-height: 380px; }
+    .work-item:nth-child(2) { grid-column: span 5; min-height: 180px; }
+    .work-item:nth-child(3) { grid-column: span 5; min-height: 180px; }
+    .work-item:nth-child(4) { grid-column: span 4; }
+    .work-item:nth-child(5) { grid-column: span 4; }
+    .work-item:nth-child(6) { grid-column: span 4; }
+    .work-bg {
+      position: absolute; inset: 0;
+      transition: transform 0.5s ease;
+    }
+    .work-item:hover .work-bg { transform: scale(1.04); }
+    .work-item:nth-child(1) .work-bg { background: linear-gradient(160deg, #1c2b3a 0%, #0e1820 100%); }
+    .work-item:nth-child(2) .work-bg { background: linear-gradient(135deg, #2d1f14 0%, #c84b2f 100%); }
+    .work-item:nth-child(3) .work-bg { background: linear-gradient(135deg, #1a2e1a 0%, #2d5a2d 100%); }
+    .work-item:nth-child(4) .work-bg { background: linear-gradient(135deg, #2e2816 0%, #c9973a 100%); }
+    .work-item:nth-child(5) .work-bg { background: linear-gradient(135deg, #1e1e2e 0%, #3a3060 100%); }
+    .work-item:nth-child(6) .work-bg { background: linear-gradient(135deg, #2a1a1a 0%, #5c2020 100%); }
+    /* decorative shapes */
+    .work-item:nth-child(1) .work-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .work-info {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(10,8,6,0.75) 0%, transparent 100%);
+      color: var(--cream);
+    }
+    .work-cat {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .work-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .work-item:nth-child(1) .work-title { font-size: 1.5rem; }
+
+    /* ─── PROCESS ───────────────────────────────────────────────── */
+    .process {
+      padding: clamp(5rem, 9vw, 9rem) var(--edge);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: start;
+    }
+    .process__left .section-title { max-width: 16ch; }
+    .process__desc {
+      color: var(--muted);
+      margin-top: 1.2rem;
+      max-width: 42ch;
+      line-height: 1.75;
+    }
+    .process__cta { margin-top: 2.5rem; }
+    .process-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .process-step {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1.2rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--warm);
+      align-items: start;
+      transition: background 0.2s;
+    }
+    .process-step:first-child { border-top: 1px solid var(--warm); }
+    .step-num {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--rust);
+      padding-top: 0.1rem;
+    }
+    .step-name {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .step-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    /* ─── TESTIMONIALS ──────────────────────────────────────────── */
+    .testimonials {
+      background: var(--ink);
+      color: var(--cream);
+      padding: clamp(5rem, 8vw, 8rem) var(--edge);
+    }
+    .testimonials .section-eyebrow { color: var(--gold); }
+    .testimonials .section-eyebrow::before { background: var(--gold); }
+    .testimonials .section-title { color: var(--cream); }
+    .testimonials .section-title em { color: var(--gold); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: clamp(2.5rem, 5vw, 4rem);
+    }
+    .testimonial-card {
+      background: rgba(245,240,232,0.05);
+      border: 1px solid rgba(245,240,232,0.1);
+      padding: 2rem;
+      border-radius: 3px;
+      position: relative;
+      transition: border-color 0.25s;
+    }
+    .testimonial-card:hover { border-color: rgba(201,151,58,0.35); }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: var(--serif);
+      font-size: 5rem;
+      line-height: 0.6;
+      color: var(--rust);
+      opacity: 0.5;
+      position: absolute;
+      top: 1.5rem; left: 1.5rem;
+    }
+    .testimonial-text {
+      font-size: 0.93rem;
+      line-height: 1.75;
+      color: rgba(245,240,232,0.75);
+      margin-top: 1rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(245,240,232,0.08);
+    }
+    .author-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rust), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--cream);
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .author-role {
+      font-size: 0.72rem;
+      font-family: var(--mono);
+      color: rgba(245,240,232,0.4);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── CTA BAND ──────────────────────────────────────────────── */
+    .cta-band {
+      padding: clamp(5rem, 9vw, 9rem) var(--edge);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      background: var(--cream);
+      border-top: 1px solid var(--warm);
+      border-bottom: 1px solid var(--warm);
+    }
+    .cta-band__title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      max-width: 22ch;
+    }
+    .cta-band__title em { font-style: italic; color: var(--rust); }
+    .cta-band__actions { display: flex; gap: 1rem; flex-direction: column; align-items: flex-end; }
+    .cta-band__note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 4rem var(--edge) 2.5rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(245,240,232,0.1);
+    }
+    .footer-brand .nav__logo { display: block; margin-bottom: 1rem; }
+    .footer-tagline {
+      color: rgba(245,240,232,0.45);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      max-width: 28ch;
+    }
+    .footer-col-title {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.5);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.3);
+      font-family: var(--mono);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 1.2rem;
+    }
+    .footer-socials a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: rgba(245,240,232,0.4);
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-socials a:hover { color: var(--gold); }
+
+    /* ─── Animations ────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate {
+      opacity: 0;
+      animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) forwards;
+    }
+    .animate--delay-1 { animation-delay: 0.1s; }
+    .animate--delay-2 { animation-delay: 0.22s; }
+    .animate--delay-3 { animation-delay: 0.34s; }
+    .animate--delay-4 { animation-delay: 0.46s; }
+
+    /* ─── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero            { grid-template-columns: 1fr; }
+      .hero::after     { display: none; }
+      .hero__visual    { display: none; }
+      .services-grid   { grid-template-columns: 1fr 1fr; }
+      .work-item:nth-child(1) { grid-column: span 12; }
+      .work-item:nth-child(2),
+      .work-item:nth-child(3) { grid-column: span 6; }
+      .work-item:nth-child(4),
+      .work-item:nth-child(5),
+      .work-item:nth-child(6) { grid-column: span 4; }
+      .process         { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .cta-band        { grid-template-columns: 1fr; }
+      .cta-band__actions { align-items: flex-start; }
+      .footer-top      { grid-template-columns: 1fr 1fr; }
+      .nav__links      { display: none; }
+    }
+    @media (max-width: 600px) {
+      .services-grid   { grid-template-columns: 1fr; }
+      .work-item:nth-child(n) { grid-column: span 12; min-height: 180px; }
+      .section-header  { grid-template-columns: 1fr; }
+      .footer-top      { grid-template-columns: 1fr; }
+      .stats-band      { flex-direction: column; gap: 2rem; }
+      .stat + .stat::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav__logo">Lumi<span>.</span>nary</div>
+    <ul class="nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+      <li><a href="#contact" class="nav__cta">Get in touch →</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__content">
+      <div class="hero__eyebrow animate animate--delay-1">Creative Studio — Est. 2019</div>
+      <h1 class="hero__title animate animate--delay-2">
+        We craft<br><em>bold</em><br>digital<br>experiences.
+      </h1>
+      <p class="hero__subtitle animate animate--delay-3">
+        Luminary is a design-forward studio helping ambitious brands build digital products that people actually remember. Strategy, design, and code — under one roof.
+      </p>
+      <div class="hero__actions animate animate--delay-4">
+        <a href="#work" class="btn btn--primary">View our work →</a>
+        <a href="#process" class="btn btn--ghost">How we work</a>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__card hero__card--main">
+        <div class="card-label">Featured Project — 2024</div>
+        <div class="card-title">Redefining the<br>Atlas Brand System</div>
+      </div>
+      <div class="hero__card hero__card--float">
+        <div class="float-stat">98<span style="font-size:1.2rem">%</span></div>
+        <div class="float-stat-label">Client satisfaction rate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <div class="stats-band">
+    <div class="stat">
+      <div class="stat__num">140+</div>
+      <div class="stat__label">Projects Shipped</div>
+    </div>
+    <div class="stat">
+      <div class="stat__num">62</div>
+      <div class="stat__label">Global Clients</div>
+    </div>
+    <div class="stat">
+      <div class="stat__num">6</div>
+      <div class="stat__label">Awwwards Won</div>
+    </div>
+    <div class="stat">
+      <div class="stat__num">5★</div>
+      <div class="stat__label">Average Rating</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">What we do</div>
+        <h2 class="section-title">Services built<br>for <em>impact</em></h2>
+      </div>
+      <a href="#contact" class="section-link">All services ↗</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" data-num="01">
+        <div class="service-icon">✦</div>
+        <div class="service-name">Brand Identity</div>
+        <p class="service-desc">From naming to visual systems — we build brands with depth, personality, and longevity.</p>
+        <span class="service-tag">Strategy · Visual · Tone</span>
+      </div>
+      <div class="service-card" data-num="02">
+        <div class="service-icon">◈</div>
+        <div class="service-name">Web Design</div>
+        <p class="service-desc">Pixel-perfect interfaces designed with intention. Every margin, colour, and interaction earns its place.</p>
+        <span class="service-tag">UI · UX · Prototyping</span>
+      </div>
+      <div class="service-card" data-num="03">
+        <div class="service-icon">⟡</div>
+        <div class="service-name">Development</div>
+        <p class="service-desc">Clean, performant code built on modern stacks. We build fast, accessible, and scalable products.</p>
+        <span class="service-tag">React · Next.js · CMS</span>
+      </div>
+      <div class="service-card" data-num="04">
+        <div class="service-icon">⬡</div>
+        <div class="service-name">Motion Design</div>
+        <p class="service-desc">Animation and motion that elevate storytelling — from micro-interactions to full brand films.</p>
+        <span class="service-tag">After Effects · GSAP</span>
+      </div>
+      <div class="service-card" data-num="05">
+        <div class="service-icon">◉</div>
+        <div class="service-name">Content Strategy</div>
+        <p class="service-desc">Words that work as hard as visuals. Messaging, copy, and content architecture that converts.</p>
+        <span class="service-tag">Copy · SEO · Editorial</span>
+      </div>
+      <div class="service-card" data-num="06">
+        <div class="service-icon">⊕</div>
+        <div class="service-name">Digital Marketing</div>
+        <p class="service-desc">Launch, grow, and sustain. Paid media, analytics, and growth experiments tailored to your goals.</p>
+        <span class="service-tag">Ads · Analytics · CRO</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule rule--dark">
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Selected work</div>
+        <h2 class="section-title">Projects we're<br><em>proud</em> of</h2>
+      </div>
+      <a href="#" class="section-link">Full portfolio ↗</a>
+    </div>
+    <div class="work-grid">
+      <div class="work-item">
+        <div class="work-bg"></div>
+        <div class="work-info">
+          <div class="work-cat">Brand Identity · Web</div>
+          <div class="work-title">Atlas — Complete Brand Overhaul</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-bg"></div>
+        <div class="work-info">
+          <div class="work-cat">E-commerce · UX</div>
+          <div class="work-title">Ember Store Redesign</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-bg"></div>
+        <div class="work-info">
+          <div class="work-cat">SaaS · Motion</div>
+          <div class="work-title">Verdant Dashboard</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-bg"></div>
+        <div class="work-info">
+          <div class="work-cat">Editorial</div>
+          <div class="work-title">Gilt Magazine</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-bg"></div>
+        <div class="work-info">
+          <div class="work-cat">App · UI</div>
+          <div class="work-title">Noctua Mobile</div>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-bg"></div>
+        <div class="work-info">
+          <div class="work-cat">Brand · Campaign</div>
+          <div class="work-title">Solus Launch</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="process__left">
+      <div class="section-eyebrow">Our approach</div>
+      <h2 class="section-title">How great<br>work <em>happens</em></h2>
+      <p class="process__desc">We follow a disciplined process that keeps clients informed, creative quality high, and timelines tight. No guesswork.</p>
+      <div class="process__cta">
+        <a href="#contact" class="btn btn--primary">Start a project →</a>
+      </div>
+    </div>
+    <ul class="process-list">
+      <li class="process-step">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-name">Discovery</div>
+          <p class="step-desc">We deep-dive into your business, goals, audience, and competition. Understanding comes before designing.</p>
+        </div>
+      </li>
+      <li class="process-step">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-name">Strategy</div>
+          <p class="step-desc">Positioning, messaging hierarchy, and a creative direction that ladders up to measurable objectives.</p>
+        </div>
+      </li>
+      <li class="process-step">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-name">Design</div>
+          <p class="step-desc">Iterative design in the open. We share early, share often, and never surprise you with a "big reveal".</p>
+        </div>
+      </li>
+      <li class="process-step">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-name">Build & Launch</div>
+          <p class="step-desc">Handoff to dev or we build it ourselves. QA, performance audit, and a smooth launch with 30-day support.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-eyebrow">Client voices</div>
+    <h2 class="section-title">What they say<br>about <em>us</em></h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-text">Working with Luminary was unlike any agency experience I've had. They asked better questions than we did about our own brand. The result was a visual identity that finally matched what we'd been trying to say for years.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SK</div>
+          <div>
+            <div class="author-name">Senna Kovacs</div>
+            <div class="author-role">Founder, Atlas Co.</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">The team is fast without being reckless, detailed without being precious. Our e-commerce conversion went up 34% within two months of the redesign. The numbers speak.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MD</div>
+          <div>
+            <div class="author-name">Maya Dunne</div>
+            <div class="author-role">Head of Digital, Ember</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">I've hired five agencies over twelve years. Luminary is the only one that made me feel like my product was their product. The attention to craft at every level is unmatched.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JA</div>
+          <div>
+            <div class="author-name">James Abubakar</div>
+            <div class="author-role">CEO, Noctua Technologies</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band" id="contact">
+    <div>
+      <h2 class="cta-band__title">Ready to build something <em>memorable</em>?</h2>
+    </div>
+    <div class="cta-band__actions">
+      <a href="mailto:hello@luminary.studio" class="btn btn--primary">Let's talk →</a>
+      <span class="cta-band__note">We respond within 24 hours.</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav__logo">Lumi<span>.</span>nary</div>
+        <p class="footer-tagline">A design-forward studio helping ambitious brands build digital products worth remembering.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Brand Identity</a></li>
+          <li><a href="#services">Web Design</a></li>
+          <li><a href="#services">Development</a></li>
+          <li><a href="#services">Motion Design</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About us</a></li>
+          <li><a href="#work">Our work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Dribbble</a></li>
+          <li><a href="#">hello@luminary.studio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Luminary Studio. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="#">Twitter</a>
+        <a href="#">Dribbble</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll animation trigger -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.service-card, .work-item, .process-step, .testimonial-card, .stat').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = `opacity 0.55s cubic-bezier(.22,1,.36,1) ${i * 0.07}s, transform 0.55s cubic-bezier(.22,1,.36,1) ${i * 0.07}s`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
